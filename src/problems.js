@@ -1,15 +1,10 @@
-// Fixed problem set for v1. Every answer must be unique so each tile has
-// exactly one matching segment.
-const PAIRS = [
-  [3, 4],
-  [6, 7],
-  [8, 5],
-  [9, 3],
-  [7, 7],
-  [4, 8],
-  [6, 6],
-  [9, 8],
-];
+function randomInteger() {
+  return Math.ceil(Math.random()*10)
+}
+
+const NUM_PROBLEMS = 9
+
+const PAIRS = [...Array(NUM_PROBLEMS).keys()].map(_ => [randomInteger(), randomInteger()])
 
 export const PROBLEMS = PAIRS.map(([a, b]) => ({
   text: `${a} × ${b}`,
