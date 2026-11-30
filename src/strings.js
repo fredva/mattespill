@@ -8,6 +8,7 @@ export const S = {
   muteOn: 'Slå av lyd',
   muteOff: 'Slå på lyd',
   timingMode: 'Spill på tid',
+  easy: 'Lett',
   timer: 'Tid',
   start: 'Start',
 };

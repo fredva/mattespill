@@ -26,11 +26,15 @@ body {
   filter: blur(9px);
 }
 
-#mute,
-#timing-mode {
+#game-controls {
   position: fixed;
   top: calc(12px + env(safe-area-inset-top));
   right: calc(12px + env(safe-area-inset-right));
+  display: flex;
+  gap: 8px;
+}
+
+#game-controls button {
   width: 48px;
   height: 48px;
   border: none;
@@ -41,11 +45,12 @@ body {
   touch-action: manipulation;
 }
 
-#timing-mode {
-  right: calc(68px + env(safe-area-inset-right));
+#game-controls #easy-mode {
+  font: inherit;
+  font-weight: 700;
 }
 
-#timing-mode[aria-pressed='true'] {
+#game-controls button[aria-pressed='true'] {
   background: #fff8e7;
   box-shadow: inset 0 0 0 3px #2f9e44;
 }

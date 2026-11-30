@@ -31,6 +31,7 @@ const winEl = document.getElementById('win');
 const muteBtn = document.getElementById('mute');
 const againBtn = document.getElementById('again');
 const timingBtn = document.getElementById('timing-mode');
+const easyBtn = document.getElementById('easy-mode');
 const timerEl = document.getElementById('timer');
 const startBtn = document.getElementById('start');
 const operationPicker = document.getElementById('operation-picker');
@@ -56,6 +57,7 @@ const game = {
   won: false,
   winTimeout: null,
   operation: 'mix',
+  easyMode: false,
   timingMode: loadTimingMode(),
   startedAt: null,
   finishedAt: null,
@@ -124,7 +126,8 @@ function renderTimer(now) {
 function reset() {
   clearTimeout(game.winTimeout);
   game.winTimeout = null;
-  const problems = PROBLEM_SETS[game.operation];
+  const difficulty = game.easyMode ? 'easy' : 'normal';
+  const problems = PROBLEM_SETS[difficulty][game.operation];
   game.segments = createRing(problems);
   game.tiles = createTiles(problems, game.geo);
   game.won = false;
@@ -307,6 +310,12 @@ timingBtn.addEventListener('click', () => {
   reset();
 });
 
+easyBtn.addEventListener('click', () => {
+  game.easyMode = !game.easyMode;
+  easyBtn.setAttribute('aria-pressed', String(game.easyMode));
+  reset();
+});
+
 startBtn.addEventListener('click', () => {
   if (!waitingForStart()) return;
   audio.unlock();
@@ -339,6 +348,7 @@ document.getElementById('win-sub').textContent = S.winSub;
 againBtn.textContent = S.playAgain;
 timingBtn.setAttribute('aria-label', S.timingMode);
 timingBtn.title = S.timingMode;
+easyBtn.textContent = S.easy;
 timerEl.setAttribute('aria-label', S.timer);
 startBtn.textContent = S.start;
 renderMute();

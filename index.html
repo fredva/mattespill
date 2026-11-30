@@ -15,8 +15,11 @@
   <body>
     <canvas id="game"></canvas>
 
-    <button id="mute" type="button"></button>
-    <button id="timing-mode" type="button" aria-pressed="false">⏱️</button>
+    <div id="game-controls">
+      <button id="timing-mode" type="button" aria-pressed="false">⏱️</button>
+      <button id="mute" type="button"></button>
+      <button id="easy-mode" type="button" aria-pressed="false"></button>
+    </div>
     <span id="timer" role="timer" hidden></span>
     <button id="start" type="button" hidden></button>
     <div id="hint"></div>
