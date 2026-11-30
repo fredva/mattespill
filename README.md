@@ -1,4 +1,4 @@
-# Agnesmatte
+# Mattespill
 
 A browser math game. Grab an answer from the pile in the middle and flick it at the matching problem on the brick wall.
 Right answers break the wall; break all of it to win.
@@ -24,6 +24,12 @@ or `npm run format:check` to check formatting without editing files.
 
 With the server running, find your computer's local IP address (on macOS: `ipconfig getifaddr en0`) and open
 `http://<that-ip>:8000` on a device on the same Wi-Fi.
+
+### Install on your phone
+
+Open the published HTTPS site. In Safari on iPhone, choose **Share → Add to
+Home Screen**, turn on **Open as Web App** if shown, and tap **Add**. In Chrome on
+Android, open the menu and choose **Install app** or **Install and create shortcut → Install**.
 
 ## Code map
 

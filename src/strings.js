@@ -1,6 +1,6 @@
 // All user-facing text, in Norwegian (bokmål).
 export const S = {
-  title: 'Agnesmatte',
+  title: 'Mattespill',
   hint: 'Ta tak i et svar og kast det mot riktig regnestykke!',
   win: 'Du vant!',
   winSub: 'Hele muren er knust!',
