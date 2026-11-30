@@ -5,7 +5,7 @@ body {
   overflow: hidden;
   overscroll-behavior: none;
   background: #7fb8e6;
-  font-family: ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  font-family: ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
@@ -79,7 +79,7 @@ body {
   touch-action: manipulation;
 }
 
-#operation-picker button[aria-pressed="true"] {
+#operation-picker button[aria-pressed='true'] {
   border-color: #2f9e44;
   background: #2f9e44;
   color: white;
@@ -137,11 +137,16 @@ body {
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes pop {
-  from { transform: scale(0.5); opacity: 0; }
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
 }
 
 @media (orientation: landscape) {

@@ -82,7 +82,13 @@ export function crumble() {
   if (!ready()) return;
   noise({ dur: 0.6, peak: 0.45, type: 'lowpass', freq: 2500, to: 200, q: 0.7 });
   for (let k = 0; k < 5; k++) {
-    noise({ dur: 0.08, peak: 0.25, freq: 800 + Math.random() * 1500, q: 3, delay: k * 0.07 + Math.random() * 0.03 });
+    noise({
+      dur: 0.08,
+      peak: 0.25,
+      freq: 800 + Math.random() * 1500,
+      q: 3,
+      delay: k * 0.07 + Math.random() * 0.03,
+    });
   }
   tone({ freq: 660, dur: 0.15, type: 'triangle', peak: 0.15 });
   tone({ freq: 990, dur: 0.2, type: 'triangle', peak: 0.12, delay: 0.08 });

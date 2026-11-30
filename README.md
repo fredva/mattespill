@@ -3,7 +3,7 @@
 A browser math game. Grab an answer from the pile in the middle and flick it at the matching problem on the brick wall.
 Right answers break the wall; break all of it to win.
 
-Plain HTML, CSS and JavaScript modules. No build step and no dependencies.
+Plain HTML, CSS and JavaScript modules. No build step or runtime dependencies.
 
 ## Run it
 
@@ -14,6 +14,11 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+## Formatting
+
+Run `npm ci` to install Prettier, then use `npm run format` to format the repo
+or `npm run format:check` to check formatting without editing files.
 
 ## Play on a phone or tablet
 

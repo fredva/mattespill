@@ -22,7 +22,7 @@ function subtraction() {
 function multiplication() {
   const a = randomInteger();
   const b = randomInteger();
-  return { text: `${a} x ${b}`, answer: a * b }
+  return { text: `${a} x ${b}`, answer: a * b };
 }
 
 function division() {
