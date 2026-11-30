@@ -61,10 +61,12 @@ function computeGeo(w, h) {
 function resize() {
   const w = canvas.clientWidth;
   const h = canvas.clientHeight;
-  const landscape = w > h;
+  const landscape = window.matchMedia('(orientation: landscape)').matches;
   // In landscape, reserve a column on the left for the operation buttons.
   const sideSpace = Math.min(132, w * 0.24);
-  const bottomSpace = 92;
+  const picker = operationPicker.getBoundingClientRect();
+  const bottomSpace = Math.max(0, h - picker.top) + 26;
+  hintEl.style.setProperty('--operation-picker-height', `${picker.height}px`);
   const cx = landscape ? (w + sideSpace) / 2 : w / 2;
   const cy = landscape ? h / 2 : (h - bottomSpace) / 2;
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
