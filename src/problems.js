@@ -19,6 +19,12 @@ function subtraction() {
   return { text: `${larger} − ${smaller}`, answer: larger - smaller };
 }
 
+function multiplication() {
+  const a = randomInteger();
+  const b = randomInteger();
+  return { text: `${a} x ${b}`, answer: a * b }
+}
+
 function division() {
   // Work backwards from the answer so every division is exact.
   const answer = randomInteger();
@@ -41,6 +47,7 @@ function generateSet(generate) {
 export const PROBLEM_SETS = {
   addition: generateSet(addition),
   subtraction: generateSet(subtraction),
+  multiplication: generateSet(multiplication),
   division: generateSet(division),
   mix: generateSet(mix),
 };
