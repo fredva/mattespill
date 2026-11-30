@@ -1,0 +1,112 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #7fb8e6;
+  font-family: ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: block;
+  touch-action: none;
+}
+
+#mute {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top));
+  right: calc(12px + env(safe-area-inset-right));
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 24px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  max-width: 90vw;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #24324a;
+  font-size: 18px;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+
+#hint.hidden {
+  opacity: 0;
+}
+
+#win {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 40, 70, 0.35);
+  animation: fade-in 0.4s ease-out;
+}
+
+#win[hidden] {
+  display: none;
+}
+
+#win .card {
+  padding: 28px 40px;
+  border-radius: 24px;
+  background: #fff8e7;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  animation: pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+#win h1 {
+  margin: 0 0 8px;
+  font-size: 48px;
+  color: #d9480f;
+}
+
+#win p {
+  margin: 0 0 20px;
+  font-size: 20px;
+  color: #24324a;
+}
+
+#again {
+  padding: 14px 32px;
+  border: none;
+  border-radius: 999px;
+  background: #2f9e44;
+  color: #fff;
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes pop {
+  from { transform: scale(0.5); opacity: 0; }
+}

@@ -1,0 +1,34 @@
+# Agnesmatte
+
+A browser math game. Grab an answer from the pile in the middle and flick it at the matching problem on the brick wall.
+Right answers break the wall; break all of it to win.
+
+Plain HTML, CSS and JavaScript modules. No build step and no dependencies.
+
+## Run it
+
+ES modules don't load from `file://`, so serve the folder over http:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Play on a phone or tablet
+
+With the server running, find your computer's local IP address (on macOS: `ipconfig getifaddr en0`) and open
+`http://<that-ip>:8000` on a device on the same Wi-Fi.
+
+## Code map
+
+- `src/main.js`: game state, loop, collisions, win/reset, UI wiring
+- `src/ring.js`: brick wall geometry and drawing
+- `src/tiles.js`: answer tiles, pile layout, motion states
+- `src/input.js`: pointer handling and flick velocity
+- `src/effects.js`: debris, confetti, screen shake
+- `src/audio.js`: Web Audio sound effects
+- `src/problems.js`: the fixed problem set
+- `src/strings.js`: all on-screen text
+
+See `FEATURES.md` for what's planned next.
