@@ -1,4 +1,4 @@
-import { PROBLEMS } from './problems.js';
+import { PROBLEM_SETS } from './problems.js';
 import { S } from './strings.js';
 import {
   createRing,
@@ -30,15 +30,19 @@ const hintEl = document.getElementById('hint');
 const winEl = document.getElementById('win');
 const muteBtn = document.getElementById('mute');
 const againBtn = document.getElementById('again');
+const operationPicker = document.getElementById('operation-picker');
 
 const game = {
   w: 0,
   h: 0,
+  cx: 0,
+  cy: 0,
   dpr: 1,
   geo: null,
   segments: [],
   tiles: [],
   won: false,
+  operation: 'mix',
 };
 
 // ---------- layout ----------
@@ -57,22 +61,29 @@ function computeGeo(w, h) {
 function resize() {
   const w = canvas.clientWidth;
   const h = canvas.clientHeight;
+  const landscape = w > h;
+  // In landscape, reserve a column on the left for the operation buttons.
+  const sideSpace = Math.min(132, w * 0.24);
+  const bottomSpace = 92;
+  const cx = landscape ? (w + sideSpace) / 2 : w / 2;
+  const cy = landscape ? h / 2 : (h - bottomSpace) / 2;
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
   canvas.width = Math.round(w * dpr);
   canvas.height = Math.round(h * dpr);
-  const geo = computeGeo(w, h);
+  const geo = landscape ? computeGeo(w - sideSpace, h) : computeGeo(w, h - bottomSpace);
   if (game.geo) {
     rescaleTiles(game.tiles, geo.R / game.geo.R);
     fx.clear();
   }
-  Object.assign(game, { w, h, dpr, geo });
+  Object.assign(game, { w, h, cx, cy, dpr, geo });
 }
 
 // ---------- game flow ----------
 
 function reset() {
-  game.segments = createRing(PROBLEMS);
-  game.tiles = createTiles(PROBLEMS, game.geo);
+  const problems = PROBLEM_SETS[game.operation];
+  game.segments = createRing(problems);
+  game.tiles = createTiles(problems, game.geo);
   game.won = false;
   winEl.hidden = true;
   fx.clear();
@@ -146,7 +157,7 @@ function update(dt, now) {
 }
 
 function draw(now) {
-  const { w, h, dpr, geo } = game;
+  const { w, h, cx, cy, dpr, geo } = game;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   const bg = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.max(w, h) * 0.7);
@@ -156,7 +167,7 @@ function draw(now) {
   ctx.fillRect(0, 0, w, h);
 
   const s = fx.shakeOffset();
-  ctx.translate(w / 2 + s.x, h / 2 + s.y);
+  ctx.translate(cx + s.x, cy + s.y);
 
   // Sandy floor inside the wall.
   ctx.beginPath();
@@ -184,7 +195,7 @@ function frame() {
 attachInput(canvas, {
   toLocal(e) {
     const r = canvas.getBoundingClientRect();
-    return { x: e.clientX - r.left - r.width / 2, y: e.clientY - r.top - r.height / 2 };
+    return { x: e.clientX - r.left - game.cx, y: e.clientY - r.top - game.cy };
   },
   onAnyDown() {
     audio.unlock();
@@ -239,6 +250,16 @@ muteBtn.addEventListener('click', () => {
 
 againBtn.addEventListener('click', () => {
   audio.unlock();
+  reset();
+});
+
+operationPicker.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-operation]');
+  if (!button) return;
+  game.operation = button.dataset.operation;
+  for (const option of operationPicker.querySelectorAll('button')) {
+    option.setAttribute('aria-pressed', String(option === button));
+  }
   reset();
 });
 

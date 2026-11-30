@@ -28,7 +28,14 @@ With the server running, find your computer's local IP address (on macOS: `ipcon
 - `src/input.js`: pointer handling and flick velocity
 - `src/effects.js`: debris, confetti, screen shake
 - `src/audio.js`: Web Audio sound effects
-- `src/problems.js`: the fixed problem set
+- `src/problems.js`: random problem generation for each operation
 - `src/strings.js`: all on-screen text
 
 See `FEATURES.md` for what's planned next.
+
+## Problem sets
+
+Choose **Pluss**, **Minus**, **Divisjon**, or **Blandet** with the buttons. The
+game generates one set per mode when the page loads. Switching modes or playing
+again reuses that mode's problems. Reload the page for new sets. Change
+`NUM_PROBLEMS` in `src/problems.js` to set the number of problems per mode.
