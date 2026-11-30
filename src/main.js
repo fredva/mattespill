@@ -30,7 +30,19 @@ const hintEl = document.getElementById('hint');
 const winEl = document.getElementById('win');
 const muteBtn = document.getElementById('mute');
 const againBtn = document.getElementById('again');
+const timingBtn = document.getElementById('timing-mode');
+const timerEl = document.getElementById('timer');
+const startBtn = document.getElementById('start');
 const operationPicker = document.getElementById('operation-picker');
+const TIMING_MODE_KEY = 'agnesmatte.timingMode';
+
+function loadTimingMode() {
+  try {
+    return localStorage.getItem(TIMING_MODE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
 
 const game = {
   w: 0,
@@ -42,7 +54,11 @@ const game = {
   segments: [],
   tiles: [],
   won: false,
+  winTimeout: null,
   operation: 'mix',
+  timingMode: loadTimingMode(),
+  startedAt: null,
+  finishedAt: null,
 };
 
 // ---------- layout ----------
@@ -69,6 +85,8 @@ function resize() {
   hintEl.style.setProperty('--operation-picker-height', `${picker.height}px`);
   const cx = landscape ? (w + sideSpace) / 2 : w / 2;
   const cy = landscape ? h / 2 : (h - bottomSpace) / 2;
+  startBtn.style.left = `${cx}px`;
+  startBtn.style.top = `${cy}px`;
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
   canvas.width = Math.round(w * dpr);
   canvas.height = Math.round(h * dpr);
@@ -82,13 +100,39 @@ function resize() {
 
 // ---------- game flow ----------
 
+function waitingForStart() {
+  return game.timingMode && game.startedAt === null;
+}
+
+function renderTimingMode() {
+  const waiting = waitingForStart();
+  timingBtn.setAttribute('aria-pressed', String(game.timingMode));
+  canvas.classList.toggle('waiting-for-start', waiting);
+  startBtn.hidden = !waiting;
+  timerEl.hidden = game.startedAt === null;
+}
+
+function renderTimer(now) {
+  if (game.startedAt === null) return;
+  const tenths = Math.floor(((game.finishedAt ?? now) - game.startedAt) * 10);
+  const minutes = Math.floor(tenths / 600);
+  const seconds = String(Math.floor(tenths / 10) % 60).padStart(2, '0');
+  const time = `${minutes}:${seconds},${tenths % 10}`;
+  if (timerEl.textContent !== time) timerEl.textContent = time;
+}
+
 function reset() {
+  clearTimeout(game.winTimeout);
+  game.winTimeout = null;
   const problems = PROBLEM_SETS[game.operation];
   game.segments = createRing(problems);
   game.tiles = createTiles(problems, game.geo);
   game.won = false;
+  game.startedAt = null;
+  game.finishedAt = null;
   winEl.hidden = true;
   fx.clear();
+  renderTimingMode();
 }
 
 function hideHint() {
@@ -134,10 +178,12 @@ function onContact(tile, now) {
   tile.state = 'bouncing';
 }
 
-function checkWin() {
+function checkWin(now) {
   if (game.won || !game.segments.every((s) => s.broken)) return;
   game.won = true;
-  setTimeout(() => {
+  if (game.startedAt !== null) game.finishedAt = now;
+  game.winTimeout = setTimeout(() => {
+    game.winTimeout = null;
     audio.fanfare();
     fx.confetti(game.w, game.h);
     winEl.hidden = false;
@@ -155,7 +201,7 @@ function update(dt, now) {
   }
   game.tiles = tiles.filter((t) => !t.dead);
   fx.update(dt);
-  checkWin();
+  checkWin(now);
 }
 
 function draw(now) {
@@ -188,6 +234,7 @@ function frame() {
   const dt = Math.min(1 / 30, now - last);
   last = now;
   update(dt, now);
+  renderTimer(now);
   draw(now);
   requestAnimationFrame(frame);
 }
@@ -203,7 +250,7 @@ attachInput(canvas, {
     audio.unlock();
   },
   pick(x, y) {
-    if (game.won) return null;
+    if (game.won || waitingForStart()) return null;
     const t = tileAt(game.tiles, x, y, game.geo);
     if (!t) return null;
     bringToFront(game.tiles, t);
@@ -250,6 +297,24 @@ muteBtn.addEventListener('click', () => {
   renderMute();
 });
 
+timingBtn.addEventListener('click', () => {
+  game.timingMode = !game.timingMode;
+  try {
+    localStorage.setItem(TIMING_MODE_KEY, String(game.timingMode));
+  } catch {
+    // The toggle still works when browser storage is unavailable.
+  }
+  reset();
+});
+
+startBtn.addEventListener('click', () => {
+  if (!waitingForStart()) return;
+  audio.unlock();
+  game.startedAt = performance.now() / 1000;
+  renderTimer(game.startedAt);
+  renderTimingMode();
+});
+
 againBtn.addEventListener('click', () => {
   audio.unlock();
   reset();
@@ -272,6 +337,10 @@ hintEl.textContent = S.hint;
 document.getElementById('win-title').textContent = S.win;
 document.getElementById('win-sub').textContent = S.winSub;
 againBtn.textContent = S.playAgain;
+timingBtn.setAttribute('aria-label', S.timingMode);
+timingBtn.title = S.timingMode;
+timerEl.setAttribute('aria-label', S.timer);
+startBtn.textContent = S.start;
 renderMute();
 
 window.addEventListener('resize', resize);

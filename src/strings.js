@@ -7,4 +7,7 @@ export const S = {
   playAgain: 'Spill igjen',
   muteOn: 'Slå av lyd',
   muteOff: 'Slå på lyd',
+  timingMode: 'Spill på tid',
+  timer: 'Tid',
+  start: 'Start',
 };
